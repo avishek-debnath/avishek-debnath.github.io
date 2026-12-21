@@ -203,6 +203,8 @@ button { font: inherit; }
   stroke-linejoin: round;
   vertical-align: middle;
 }
+/* Brand marks (Gmail, GitHub, LinkedIn, ResearchGate, Google Scholar) are filled logos, not outlines */
+.icon-brand { fill: currentColor; stroke: none; }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -1029,7 +1031,13 @@ html:not(.js) .typed-line { display: none; }
   font-family: var(--sans);
   font-size: .9375rem;
 }
-.contact-links a { font-weight: 500; }
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 500;
+}
+.contact-links .icon { width: 1.125rem; height: 1.125rem; color: var(--ink); }
 
 /* ---------- Footer ---------- */
 .site-footer {

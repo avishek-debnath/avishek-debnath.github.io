@@ -54,6 +54,27 @@
     });
   });
 
+  /* ---------- Email links ---------- */
+  /* In index.html each email link opens a new Gmail message in a new tab, which works on computers.
+     Phone and tablet browsers open the Gmail inbox for that link instead of a new message, so there
+     the link becomes mailto:, which opens the device's mail app with the address already filled in. */
+  (function emailLinks() {
+    var links = $$('a[data-email]');
+    if (!links.length) return;
+    var ua = navigator.userAgent || '';
+    var phoneOrTablet = (navigator.userAgentData && navigator.userAgentData.mobile) ||
+      /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!phoneOrTablet) return;
+    links.forEach(function (link) {
+      var address = link.getAttribute('data-email');
+      if (!address) return;
+      link.setAttribute('href', 'mailto:' + address);
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+    });
+  })();
+
   /* ---------- Light and dark theme ---------- */
   var themeBtn = $('#theme-toggle');
   var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
