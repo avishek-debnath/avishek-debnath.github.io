@@ -390,7 +390,8 @@
           </div>
         </li>
 
-        <!-- [4] ICEEICT 2027, under review. No abstract, PDF or BibTeX until it is accepted.
+        <!-- [4] ICEEICT 2027, under review. The Preprint button appears by itself once papers/iceeict2027.pdf
+             (the submitted version with IEEE's preprint statement) is uploaded.
              The update guide has the full block to paste in after acceptance. -->
         <li class="pub" id="pub-iceeict2027">
           <span class="pub-num" aria-hidden="true">[4]</span>
@@ -405,6 +406,13 @@
             <p class="pub-venue">7th International Conference on Electrical Engineering and Information &amp; Communication Technology (ICEEICT 2027), technically co-sponsored by IEEE</p>
             <p class="pub-tags"><span class="status status--review">Under review</span><span class="theme-tag" data-theme-color="evaluation">Leakage-free evaluation</span></p>
             <p class="pub-result">Random splits leak 42% to 73% of test images in four of five public plant disease datasets and inflate accuracy by up to 19.4 points.</p>
+            <div class="pub-actions">
+              <button class="pub-btn" type="button" aria-expanded="false" aria-controls="abs-iceeict2027" data-panel-toggle>Abstract</button>
+              <a class="pub-btn" href="papers/iceeict2027.pdf" target="_blank" rel="noopener" data-requires-file>Preprint</a>
+            </div>
+            <div class="pub-panel" id="abs-iceeict2027">
+              <p>Plant disease classifiers routinely report accuracies above 99%, and these numbers guide which models are deployed on farmers’ phones. Many public benchmarks, however, contain several photographs of the same physical leaf, created by offline augmentation or by repeated shots in the field, so a random train/test split places copies of one specimen on both sides of the boundary. We present a leakage audit built on a three-stage near-duplicate detector that combines embedding retrieval with geometric and photometric verification. Against filename ground truth on PlantVillage it recovers 99.96% of known duplicates, and every disagreement we inspected was a genuine duplicate missed by the file names. Auditing five benchmarks, we find that random splits leak 42% to 73% of test images in four of them, and that 8.9% of the official PlantDoc test images reappear in its training set. Whether leakage inflates accuracy depends on how much room the task leaves: the product of leakage rate and headroom predicts the observed inflation, with a rank correlation of 0.98 for a nearest-neighbor classifier and 0.74 for linear probes. Inflation is therefore negligible on saturated benchmarks, rises to 4 to 14 points at 1.4k images across eleven models, and reaches 19 points on the field dataset Paddy Doctor. Leakage also compresses the differences between architectures 3.4-fold and can hide a statistically significant gap between them. Beyond diagnosis, we provide remedies: the detector, a screening rule, evaluation guidelines, and leakage-free grouped splits, to be released.</p>
+            </div>
           </div>
         </li>
       </ol>
