@@ -1,0 +1,217 @@
+/* Avishek Debnath, personal website. Small helpers, no libraries. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ---------- Toast message ---------- */
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 2200);
+  }
+
+  /* ---------- Clipboard ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy') ? resolve() : reject(new Error('copy failed')); }
+      catch (err) { reject(err); }
+      document.body.removeChild(area);
+    });
+  }
+
+  $$('[data-copy], [data-copy-from]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var sourceId = btn.getAttribute('data-copy-from');
+      if (sourceId) {
+        var source = document.getElementById(sourceId);
+        text = source ? source.textContent : '';
+      }
+      if (!text) return;
+      copyText(text.trim()).then(function () {
+        toast(btn.getAttribute('data-copied') || 'Copied');
+      }, function () {
+        toast('Copy did not work. Select the text and copy it by hand.');
+      });
+    });
+  });
+
+  /* ---------- Light and dark theme ---------- */
+  var themeBtn = $('#theme-toggle');
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var themeColors = { light: '#fbfbfc', dark: '#10141f' };
+
+  function activeTheme() {
+    var chosen = root.getAttribute('data-theme');
+    if (chosen === 'dark' || chosen === 'light') return chosen;
+    return darkQuery && darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function syncTheme() {
+    var current = activeTheme();
+    var next = current === 'dark' ? 'light' : 'dark';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+      themeBtn.setAttribute('title', 'Switch to ' + next + ' theme');
+    }
+    if (root.getAttribute('data-theme')) {
+      $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', themeColors[current]); });
+    }
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = activeTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (err) { /* storage may be blocked */ }
+      syncTheme();
+    });
+  }
+  if (darkQuery) {
+    var onSystemChange = function () { syncTheme(); };
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemChange);
+    else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
+  }
+  syncTheme();
+
+  /* ---------- Header: mobile menu and border on scroll ---------- */
+  var header = $('#site-header');
+  var menuBtn = $('#menu-toggle');
+  var nav = $('#site-nav');
+
+  function setMenu(open) {
+    if (!header || !menuBtn) return;
+    header.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+  }
+  if (nav) {
+    $$('a', nav).forEach(function (link) {
+      link.addEventListener('click', function () { setMenu(false); });
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && header && header.classList.contains('menu-open')) {
+      setMenu(false);
+      if (menuBtn) menuBtn.focus();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (header && header.classList.contains('menu-open') && !header.contains(e.target)) setMenu(false);
+  });
+
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Highlight the section in view ---------- */
+  var navLinks = nav ? $$('a[href^="#"]', nav) : [];
+  var linkFor = {};
+  navLinks.forEach(function (a) { linkFor[a.getAttribute('href').slice(1)] = a; });
+
+  if ('IntersectionObserver' in window && navLinks.length) {
+    var visible = {};
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { visible[entry.target.id] = entry.isIntersecting; });
+      var current = null;
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        if (visible[id]) current = id;
+      });
+      navLinks.forEach(function (a) {
+        var on = a.getAttribute('href').slice(1) === current;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(linkFor).forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) spy.observe(section);
+    });
+  }
+
+  /* ---------- Abstract and BibTeX panels ---------- */
+  $$('[data-panel-toggle]').forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.classList.toggle('is-open', open);
+    });
+  });
+
+  /* ---------- Figure viewer ---------- */
+  var viewer = $('#figure-viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    var plate = $('.viewer-plate', viewer);
+    var caption = $('.viewer-caption', viewer);
+    var closeBtn = $('.viewer-close', viewer);
+    var lastTrigger = null;
+
+    $$('a.pub-fig').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        lastTrigger = link;
+        var thumb = $('img', link);
+        var img = document.createElement('img');
+        img.src = link.getAttribute('href');
+        img.alt = thumb ? thumb.alt : '';
+        img.decoding = 'async';
+        plate.innerHTML = '';
+        plate.appendChild(img);
+        caption.textContent = link.getAttribute('data-caption') || '';
+        viewer.setAttribute('aria-label', caption.textContent || 'Figure');
+        root.classList.add('viewer-open');
+        viewer.showModal();
+      });
+    });
+
+    var closeViewer = function () { if (viewer.open) viewer.close(); };
+    if (closeBtn) closeBtn.addEventListener('click', closeViewer);
+    viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
+    viewer.addEventListener('close', function () {
+      root.classList.remove('viewer-open');
+      plate.innerHTML = '';
+      if (lastTrigger) lastTrigger.focus();
+    });
+  }
+
+  /* ---------- Show PDF, CV and certificate buttons only when the file exists ---------- */
+  $$('[data-requires-file]').forEach(function (el) {
+    var url = el.getAttribute('href');
+    if (!url || !window.fetch) return;
+    var show = function () { el.classList.add('is-available'); };
+    fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (res) {
+      if (res.ok) return show();
+      if (res.status === 405 || res.status === 501) {
+        return fetch(url, { cache: 'no-store' }).then(function (r) { if (r.ok) show(); });
+      }
+    }).catch(function () { /* offline or opened from disk: keep hidden */ });
+  });
+})();

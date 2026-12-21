@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avishek Debnath</title>
+  <meta name="description" content="Avishek Debnath is a Computer Science and Engineering graduate of KUET, Bangladesh, working on privacy-preserving, efficient and honestly evaluated machine learning. Publications, projects and CV.">
+  <meta name="author" content="Avishek Debnath">
+  <link rel="canonical" href="https://avishek-debnath.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10141f" media="(prefers-color-scheme: dark)">
+
+  <!-- Preview card shown when the link is shared (LinkedIn, WhatsApp, email) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Avishek Debnath">
+  <meta property="og:title" content="Avishek Debnath">
+  <meta property="og:description" content="I build machine learning systems that keep sensitive data private, run on low-cost devices, and are evaluated honestly before anyone relies on them.">
+  <meta property="og:url" content="https://avishek-debnath.github.io/">
+  <meta property="og:image" content="https://avishek-debnath.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Avishek Debnath, research on private, efficient and honestly evaluated machine learning">
+  <meta property="profile:first_name" content="Avishek">
+  <meta property="profile:last_name" content="Debnath">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/newsreader-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Applies the saved light or dark theme before the page is drawn, so it never flashes -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.className += ' js';
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <script src="assets/js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Avishek Debnath",
+    "url": "https://avishek-debnath.github.io/",
+    "image": "https://avishek-debnath.github.io/assets/img/avishek-debnath.jpg",
+    "email": "mailto:avishek7056@gmail.com",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Khulna University of Engineering & Technology",
+      "sameAs": "https://www.kuet.ac.bd/"
+    },
+    "knowsAbout": ["Federated learning", "Differential privacy", "Homomorphic encryption", "Lightweight deep learning", "Computer vision", "Medical image analysis", "Data-centric AI"],
+    "sameAs": [
+      "https://github.com/avishek-debnath",
+      "https://www.linkedin.com/in/avishek-debnath-2945843b9",
+      "https://www.researchgate.net/profile/Avishek-Debnath-4"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- Icon set. Each icon is used below as <svg><use href="#i-NAME"></use></svg> -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-privacy" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/><path d="M12 14.6v2.4"/></symbol>
+  <symbol id="i-efficiency" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.6"/><path d="M10.2 10.2h3.6v3.6h-3.6z"/><path d="M9.5 3.8V7M14.5 3.8V7M9.5 17v3.2M14.5 17v3.2M3.8 9.5H7M3.8 14.5H7M17 9.5h3.2M17 14.5h3.2"/></symbol>
+  <symbol id="i-evaluation" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/><path d="m7.9 10.7 1.9 1.9 3.3-3.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-matrix" viewBox="0 0 24 24"><path d="M7.5 4H5v16h2.5M16.5 4H19v16h-2.5"/><g fill="currentColor" stroke="none"><circle cx="9.6" cy="8.4" r="1.05"/><circle cx="14.4" cy="8.4" r="1.05"/><circle cx="9.6" cy="12" r="1.05"/><circle cx="14.4" cy="12" r="1.05"/><circle cx="9.6" cy="15.6" r="1.05"/><circle cx="14.4" cy="15.6" r="1.05"/></g></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.6"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17" opacity=".4"/><path d="M5.6 12h7.2" stroke-width="2.6"/><circle cx="17.6" cy="17.6" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5M12 3.5C9.6 5.8 8.4 8.6 8.4 12s1.2 6.2 3.6 8.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M12 8.4v6M9 11.4h6"/><path d="M10.6 18.5h2.8"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4"/><path d="M9 12h7M9 15.5h7M9 8.5h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.5 3.5 4.5v14c4 0 6.5.6 8.5 2.1 2-1.5 4.5-2.1 8.5-2.1v-14c-4 0-6.5.6-8.5 2.1z"/><path d="M12 6.6v14"/></symbol>
+  <symbol id="i-cv" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M12.5 10.5v6M10 14l2.5 2.5L15 14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.9 7.9 0 0 1 9.4 4.5a7.9 7.9 0 1 0 10.1 10.1z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.4 5.5l-2.8 13"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6M10.5 8v5M8 10.5h5"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="arc arc--privacy" d="M12.89 1.84A10.2 10.2 0 0 1 21.24 16.31"/>
+        <path class="arc arc--efficiency" d="M20.36 17.85A10.2 10.2 0 0 1 3.64 17.85"/>
+        <path class="arc arc--evaluation" d="M2.76 16.31A10.2 10.2 0 0 1 11.11 1.84"/>
+      </svg>
+      <span>Avishek Debnath</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="icon i-to-dark" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <svg class="icon i-to-light" aria-hidden="true"><use href="#i-sun"></use></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon i-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="icon i-close" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== INTRO ============================== -->
+  <section class="hero" id="top" aria-labelledby="hero-name">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-name">Avishek Debnath</h1>
+        <p class="hero-lede">I build machine learning systems that keep sensitive data private, run on low-cost devices, and are evaluated honestly before anyone relies on them.</p>
+
+        <p class="hero-meta">B.Sc. in Computer Science and Engineering, Khulna University of Engineering &amp; Technology (KUET), Bangladesh, 2026</p>
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Applying for PhD positions starting in Fall 2027</p>
+
+        <div class="hero-actions">
+          <!-- This button appears by itself once cv/Avishek_Debnath_CV.pdf is uploaded -->
+          <a class="btn btn-primary" href="cv/Avishek_Debnath_CV.pdf" target="_blank" rel="noopener" data-requires-file>
+            <svg class="icon" aria-hidden="true"><use href="#i-cv"></use></svg>Download CV
+          </a>
+          <a class="btn" href="mailto:avishek7056@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>Email
+          </a>
+          <a class="btn" href="https://github.com/avishek-debnath" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/avishek-debnath-2945843b9" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.researchgate.net/profile/Avishek-Debnath-4" target="_blank" rel="noopener">ResearchGate</a>
+          <!-- GOOGLE SCHOLAR: once your Scholar profile is public, remove the two comment lines around the link below and paste your profile address.
+          <a class="btn" href="https://scholar.google.com/citations?user=PASTE_YOUR_ID" target="_blank" rel="noopener">Google Scholar</a>
+          -->
+        </div>
+
+        <p class="interests"><span class="interests-label">Research interests</span> Medical image analysis, lightweight deep learning, computer vision, trustworthy machine learning, federated learning and data-centric AI</p>
+      </div>
+
+      <div class="portrait">
+        <svg class="portrait-ring" viewBox="0 0 100 100" aria-hidden="true">
+          <path class="arc arc--privacy" d="M54.18 2.18A48 48 0 0 1 93.50 70.29"/>
+          <path class="arc arc--efficiency" d="M89.32 77.53A48 48 0 0 1 10.68 77.53"/>
+          <path class="arc arc--evaluation" d="M6.50 70.29A48 48 0 0 1 45.82 2.18"/>
+        </svg>
+        <picture>
+          <source srcset="assets/img/avishek-debnath.webp" type="image/webp">
+          <img src="assets/img/avishek-debnath.jpg" width="400" height="400" alt="Portrait of Avishek Debnath">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RESEARCH ============================== -->
+  <section class="section" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="research-title">Research</h2>
+        <p class="section-intro">Three questions run through my work. Can a model learn from data that has to stay private? Can it run well on cheap hardware? Do our benchmarks measure what we think they measure?</p>
+      </div>
+
+      <div class="themes">
+        <article class="theme" data-theme-color="privacy">
+          <div class="theme-main">
+            <h3 class="theme-title"><svg class="icon" aria-hidden="true"><use href="#i-privacy"></use></svg>Privacy-preserving learning</h3>
+            <p>Hospitals, banks and phones hold data that cannot be pooled in one place. In my undergraduate thesis I combined federated averaging with differential privacy (DP-SGD) and CKKS homomorphic encryption. Following earlier work on private fine-tuning, I trained only a 2,564-parameter head on a frozen ConvNeXtV2-Nano backbone, so the privacy noise costs less accuracy. I then attacked the trained models with model inversion and membership inference to check the privacy claims <a class="cite" href="#pub-raaicon2026" aria-label="Paper 2">[2]</a>.</p>
+          </div>
+          <div class="theme-note">
+            <p><strong>83.79% accuracy</strong> at ε = 0.75 on 21,165 chest X-ray images, with encryption adding only 1.22% overhead.</p>
+            <p class="note-small">Tested on chest X-ray and brain MRI classification.</p>
+          </div>
+        </article>
+
+        <article class="theme" data-theme-color="efficiency">
+          <div class="theme-main">
+            <h3 class="theme-title"><svg class="icon" aria-hidden="true"><use href="#i-efficiency"></use></svg>Efficient models for edge devices</h3>
+            <p>A model helps only if it can run where the data is collected, often on a laptop CPU or a small board. For driver drowsiness detection I paired a Haar cascade eye detector with a 1.11M-parameter MobileViTv2 classifier, compared it with MobileNetV3, EfficientNet-B0 and ConvNeXt V2, tested it on a second dataset of faces in the wild, and used Grad-CAM to check that it looks at the eyes <a class="cite" href="#pub-smc2026" aria-label="Paper 1">[1]</a>.</p>
+          </div>
+          <div class="theme-note">
+            <p><strong>99.02% accuracy</strong> on MRL Eyes at more than 31 frames per second on a standard CPU.</p>
+            <p class="note-small">A webcam prototype sounds an alarm when the eyes stay closed.</p>
+          </div>
+        </article>
+
+        <article class="theme" data-theme-color="evaluation">
+          <div class="theme-main">
+            <h3 class="theme-title"><svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>Reliable evaluation</h3>
+            <p>A benchmark score is only as good as the data and code behind it. I found that the augmentation code released with the Next Day Wildfire Spread benchmark corrupts the wind input in 94.6% of training samples per epoch, and designed a positive control that exposes the cost <a class="cite" href="#pub-icrest2027" aria-label="Paper 3">[3]</a>. In public plant disease datasets, I found photos of the same leaf on both sides of random train and test splits <a class="cite" href="#pub-iceeict2027" aria-label="Paper 4">[4]</a>.</p>
+          </div>
+          <div class="theme-note">
+            <p><strong>About 30% lower AUC-PR</strong> from inconsistent augmentation when wind drives the fire.</p>
+            <p><strong>42% to 73% of test images</strong> leaked under random splits in four of five plant disease datasets.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="thesis">
+        <p class="thesis-label">Undergraduate thesis</p>
+        <p class="thesis-title">Efficient and Secure Medical Image Classification Using Privacy-Preserving Federated Learning</p>
+        <p class="thesis-meta">Supervised by Md. Nazirul Hasan Shawon, Assistant Professor, Department of Computer Science and Engineering, KUET. Its conference version is paper <a class="cite" href="#pub-raaicon2026" aria-label="Paper 2">[2]</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PUBLICATIONS ==============================
+       Each paper is one <li class="pub"> block. To add a paper, copy a whole block,
+       change the text, and give it the next number.
+       PDF buttons stay hidden until the file exists in the papers folder. -->
+  <section class="section" id="publications" aria-labelledby="publications-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="publications-title">Publications</h2>
+      </div>
+
+      <ol class="pubs" role="list">
+
+        <!-- [1] SMC 2026 -->
+        <li class="pub" id="pub-smc2026">
+          <span class="pub-num" aria-hidden="true">[1]</span>
+          <a class="pub-fig" href="assets/img/papers/smc2026.webp" data-caption="Fig. 1. Overview of the proposed drowsiness detection pipeline. Raw video frames are processed through preprocessing, Haar Cascade-based face and eye localization, feature extraction with 20% padding, MobileViTv2 classification, and temporal optimization logic with frame skipping and consecutive closure counting to trigger an audible alarm." aria-label="Enlarge the main figure of paper 1">
+            <img src="assets/img/papers/smc2026-thumb.webp" width="640" height="314" loading="lazy" alt="Pipeline of the drowsiness detector, from grayscale conversion and Haar cascade eye detection to the MobileViTv2 classifier and the alarm logic">
+            <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"></use></svg>
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title">Real-Time Driver Drowsiness Detection Using Lightweight Deep Learning for Edge Deployment</h3>
+            <p class="pub-authors"><span class="me">Avishek Debnath</span>, Sajib Biswas</p>
+            <p class="pub-venue">2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC), Bellevue, WA, USA, pp. 2178-2183</p>
+            <p class="pub-tags"><span class="status status--published">Published in IEEE Xplore</span><span class="theme-tag" data-theme-color="efficiency">Efficient models</span></p>
+            <p class="pub-result">99.02% accuracy with 1.11M parameters at over 31 frames per second on a standard CPU.</p>
+            <div class="pub-actions">
+              <button class="pub-btn" type="button" aria-expanded="false" aria-controls="abs-smc2026" data-panel-toggle>Abstract</button>
+              <a class="pub-btn" href="papers/smc2026.pdf" target="_blank" rel="noopener" data-requires-file>PDF</a>
+              <a class="pub-btn" href="https://doi.org/10.1109/SMC63593.2026.11788654" target="_blank" rel="noopener">DOI</a>
+              <button class="pub-btn" type="button" aria-expanded="false" aria-controls="bib-smc2026" data-panel-toggle>BibTeX</button>
+            </div>
+            <div class="pub-panel" id="abs-smc2026">
+              <p>Driver drowsiness remains a critical factor in road traffic accidents worldwide, underscoring the need for reliable, real-time monitoring systems that can operate on resource-constrained edge devices. In this paper, we propose a lightweight drowsiness detection system based on eye-state classification using deep learning. The system employs a Haar Cascade-based face and eye localization pipeline coupled with a MobileViTv2 classifier, achieving 99.02% accuracy on the MRL Eyes 2018 dataset while sustaining over 31 frames per second on a standard CPU with only 1.11 million parameters. To validate the architectural choice, we benchmark against three contemporary lightweight models (MobileNetV3, EfficientNet-B0, and ConvNeXt V2) and evaluate all models using accuracy, precision, recall, F1-score, and ROC-AUC metrics. Cross-dataset evaluation on the Closed Eyes in the Wild dataset confirms the generalizability of the proposed approach under unconstrained conditions. Grad-CAM visualizations further verify that the model attends to semantically meaningful eye regions. The results demonstrate that the proposed system offers an effective balance between classification performance and computational efficiency, making it well-suited for deployment in embedded automotive safety applications.</p>
+            </div>
+            <div class="pub-panel bibtex" id="bib-smc2026">
+<pre id="bibtext-smc2026">@inproceedings{debnath2026drowsiness,
+  author    = {Debnath, Avishek and Biswas, Sajib},
+  title     = {Real-Time Driver Drowsiness Detection Using Lightweight
+               Deep Learning for Edge Deployment},
+  booktitle = {2026 IEEE International Conference on Systems, Man,
+               and Cybernetics (SMC)},
+  address   = {Bellevue, WA, USA},
+  pages     = {2178--2183},
+  month     = oct,
+  year      = {2026},
+  doi       = {10.1109/SMC63593.2026.11788654}
+}</pre>
+              <button class="pub-btn copy-btn" type="button" data-copy-from="bibtext-smc2026" data-copied="BibTeX copied"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy BibTeX</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- [2] RAAICON 2026. When it appears in IEEE Xplore, change the status to "Published in IEEE Xplore" and add a DOI button like paper [1]. -->
+        <li class="pub" id="pub-raaicon2026">
+          <span class="pub-num" aria-hidden="true">[2]</span>
+          <a class="pub-fig" href="assets/img/papers/raaicon2026.webp" data-caption="Fig. 1. Overview of the proposed framework. (a) K = 3 clients surround an honest-but-curious server, and only ciphertexts cross the trust boundary. (b) Each client trains only the 2,564-parameter detached head under DP-SGD (ε = 0.75) and CKKS encryption." aria-label="Enlarge the main figure of paper 2">
+            <img src="assets/img/papers/raaicon2026-thumb.webp" width="640" height="461" loading="lazy" alt="Federated topology with three hospital clients and an encrypted aggregation server, next to the five-step pipeline inside each client">
+            <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"></use></svg>
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title">A Triple-Layer Privacy-Preserving Federated Learning Framework for Secure Medical Image Classification</h3>
+            <p class="pub-authors"><span class="me">Avishek Debnath</span>, Md. Nazirul Hasan Shawon</p>
+            <p class="pub-venue">2026 IEEE 5th International Conference on Robotics, Automation, Artificial-Intelligence and Internet-of-Things (RAAICON), Jashore, Bangladesh, September 2026</p>
+            <p class="pub-tags"><span class="status status--presented">Presented</span><span class="theme-tag" data-theme-color="privacy">Privacy-preserving learning</span></p>
+            <p class="pub-result">83.79% accuracy at ε = 0.75 with federated learning, differential privacy and CKKS encryption together.</p>
+            <div class="pub-actions">
+              <button class="pub-btn" type="button" aria-expanded="false" aria-controls="abs-raaicon2026" data-panel-toggle>Abstract</button>
+              <a class="pub-btn" href="papers/raaicon2026.pdf" target="_blank" rel="noopener" data-requires-file>PDF</a>
+              <button class="pub-btn" type="button" aria-expanded="false" aria-controls="bib-raaicon2026" data-panel-toggle>BibTeX</button>
+            </div>
+            <div class="pub-panel" id="abs-raaicon2026">
+              <p>Medical imaging data is highly sensitive, yet training accurate diagnostic models typically requires aggregating patient records across institutions. Federated Learning (FL) avoids raw data sharing, but exchanged updates can still leak training information through gradient, model inversion, and membership inference attacks. Differential Privacy (DP) bounds this leakage but injects noise that degrades accuracy on high-dimensional models, while Homomorphic Encryption (HE) protects aggregation but is computationally prohibitive for large networks. We propose a triple-layer framework integrating FL, DP, and HE through a detached-head architecture, where a frozen pretrained ConvNeXtV2-Nano backbone extracts shared features while only a lightweight classifier head (∼2,564 parameters) is trained collaboratively; Opacus DP-SGD protects client gradients and CKKS encryption (TenSEAL) secures aggregation. On COVID-19 Radiography (4 classes, 21,165 images) at ε = 0.75, we reach 83.79% accuracy and 83.58% F1, with HE adding only 1.22% overhead and 0.15 points of accuracy cost over DP alone. A model inversion attack shows plain FL+DP allows class-prototype reconstruction at ∼100% confidence, which HE-encrypted aggregation reduces to uninformed guessing, while five empirical membership inference attacks remain well below the DP-implied bound. The framework generalizes across non-IID partitions, client counts, and a second imaging modality.</p>
+            </div>
+            <div class="pub-panel bibtex" id="bib-raaicon2026">
+<pre id="bibtext-raaicon2026">@inproceedings{debnath2026triplelayer,
+  author    = {Debnath, Avishek and Shawon, Md. Nazirul Hasan},
+  title     = {A Triple-Layer Privacy-Preserving Federated Learning
+               Framework for Secure Medical Image Classification},
+  booktitle = {2026 IEEE 5th International Conference on Robotics,
+               Automation, Artificial-Intelligence and
+               Internet-of-Things (RAAICON)},
+  address   = {Jashore, Bangladesh},
+  month     = sep,
+  year      = {2026}
+}</pre>
+              <button class="pub-btn copy-btn" type="button" data-copy-from="bibtext-raaicon2026" data-copied="BibTeX copied"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy BibTeX</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- [3] ICREST 2027. After the talk on January 5, 2027, change the status below to "Presented". -->
+        <li class="pub" id="pub-icrest2027">
+          <span class="pub-num" aria-hidden="true">[3]</span>
+          <a class="pub-fig" href="assets/img/papers/icrest2027.webp" data-caption="Fig. 1. The augmentation flaw. (a) Fire grows downwind under wind from 270°. (b) After a left-right mirror, consistent augmentation (D) turns the wind to 90°. (c) Leaving the wind value unchanged (B) teaches that fire grows upwind. (d) The released code (C) feeds z′ = 358.9, a value far outside the valid range. (e) Values reaching the network under C over the 16 flip and rotation cases." aria-label="Enlarge the main figure of paper 3">
+            <img src="assets/img/papers/icrest2027-thumb.webp" width="640" height="371" loading="lazy" alt="Diagram of a fire map under the original, consistent, unchanged and released augmentation, with a histogram of the wind values the network receives">
+            <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"></use></svg>
+          </a>
+          <div class="pub-body">
+            <h3 class="pub-title">Lost in Rotation: How Physically Inconsistent Augmentation Silently Erases Wind in Next-Day Wildfire Spread Prediction</h3>
+            <p class="pub-authors"><span class="me">Avishek Debnath</span></p>
+            <p class="pub-venue">2027 5th International Conference on Robotics, Electrical and Signal Processing Techniques (ICREST), technically co-sponsored by IEEE, Dhaka, Bangladesh, January 2027</p>
+            <p class="pub-tags"><span class="status status--accepted">Accepted, oral presentation</span><span class="theme-tag" data-theme-color="evaluation">Reliable evaluation</span></p>
+            <p class="pub-result">The released benchmark code corrupts the wind input in 94.6% of training samples per epoch.</p>
+            <div class="pub-actions">
+              <button class="pub-btn" type="button" aria-expanded="false" aria-controls="abs-icrest2027" data-panel-toggle>Abstract</button>
+              <a class="pub-btn" href="papers/icrest2027.pdf" target="_blank" rel="noopener" data-requires-file>PDF</a>
+              <button class="pub-btn" type="button" aria-expanded="false" aria-controls="bib-icrest2027" data-panel-toggle>BibTeX</button>
+            </div>
+            <div class="pub-panel" id="abs-icrest2027">
+              <p>Flipping and rotating training maps is routine data augmentation for deep wildfire spread models, but it is valid only if directional inputs, such as wind direction, turn with the map. We audit this step on the widely used Next Day Wildfire Spread (NDWS) benchmark and compare four ways to train: without augmentation; with inconsistent augmentation, which flips or rotates the map but leaves the wind direction unchanged or, in the released code, corrupts it; with physically consistent augmentation, which transforms map and wind together; and without the wind input. The released pipeline updates the wind direction after normalizing it, which corrupts the wind input of 94.6% of training samples per epoch. In a positive control where tomorrow’s fire is today’s fire moved downwind, both inconsistent pipelines score about 30% lower test AUC-PR than consistent augmentation, in a 1.93 M-parameter U-Net (0.62 and 0.63 versus 0.90) and a 0.08 M-parameter network alike, falling to the level of the model without wind. On the real labels, fire growth barely follows the wind, so the flaw stays hidden, and the released pipeline even scores 0.013 higher than consistent augmentation on the U-Net; test-time interventions attribute this gain to an unintended orientation code that acts through BatchNorm statistics, not to wind. Consistent augmentation also makes forecasts 3.4 times more rotation-consistent than no augmentation and improves the lightweight network by 12%.</p>
+            </div>
+            <div class="pub-panel bibtex" id="bib-icrest2027">
+<pre id="bibtext-icrest2027">@inproceedings{debnath2027lost,
+  author    = {Debnath, Avishek},
+  title     = {Lost in Rotation: How Physically Inconsistent
+               Augmentation Silently Erases Wind in Next-Day
+               Wildfire Spread Prediction},
+  booktitle = {2027 5th International Conference on Robotics,
+               Electrical and Signal Processing Techniques (ICREST)},
+  address   = {Dhaka, Bangladesh},
+  month     = jan,
+  year      = {2027},
+  note      = {Accepted for oral presentation}
+}</pre>
+              <button class="pub-btn copy-btn" type="button" data-copy-from="bibtext-icrest2027" data-copied="BibTeX copied"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy BibTeX</button>
+            </div>
+          </div>
+        </li>
+
+        <!-- [4] ICEEICT 2027, under review. No figure, abstract or PDF until it is accepted.
+             The update guide has the full block to paste in after acceptance. -->
+        <li class="pub pub--review" id="pub-iceeict2027">
+          <span class="pub-num" aria-hidden="true">[4]</span>
+          <div class="pub-fig pub-fig--empty" aria-hidden="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title">Hidden Near-Duplicate Leakage Inflates Accuracy and Misleads Model Selection in Plant Disease Benchmarks</h3>
+            <p class="pub-authors"><span class="me">Avishek Debnath</span>, Sajib Biswas</p>
+            <p class="pub-venue">7th International Conference on Electrical Engineering and Information &amp; Communication Technology (ICEEICT 2027), technically co-sponsored by IEEE</p>
+            <p class="pub-tags"><span class="status status--review">Under review</span><span class="theme-tag" data-theme-color="evaluation">Reliable evaluation</span></p>
+            <p class="pub-result">Random splits leak 42% to 73% of test images in four of five public plant disease datasets and inflate accuracy by up to 19.4 points.</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Talks. The ICREST certificate button appears by itself once certificates/icrest2027.pdf is uploaded. -->
+      <h3 class="sub-head">Presentations</h3>
+      <ul class="talks" role="list">
+        <li class="talk">
+          <div>
+            <p class="talk-title">IEEE SMC 2026, Bellevue, Washington, USA</p>
+            <p class="talk-meta">Presented paper <a class="cite" href="#pub-smc2026" aria-label="Paper 1">[1]</a> virtually, October 2026</p>
+          </div>
+          <a class="pub-btn" href="certificates/smc2026.pdf" target="_blank" rel="noopener">Certificate</a>
+        </li>
+        <li class="talk">
+          <div>
+            <p class="talk-title">IEEE RAAICON 2026, Jashore University of Science and Technology, Bangladesh</p>
+            <p class="talk-meta">Presented paper <a class="cite" href="#pub-raaicon2026" aria-label="Paper 2">[2]</a>, September 2026</p>
+          </div>
+          <a class="pub-btn" href="certificates/raaicon2026.pdf" target="_blank" rel="noopener">Certificate</a>
+        </li>
+        <li class="talk">
+          <div>
+            <p class="talk-title">ICREST 2027, Dhaka, Bangladesh</p>
+            <p class="talk-meta">Oral presentation of paper <a class="cite" href="#pub-icrest2027" aria-label="Paper 3">[3]</a>, January 5, 2027</p>
+          </div>
+          <a class="pub-btn" href="certificates/icrest2027.pdf" target="_blank" rel="noopener" data-requires-file>Certificate</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== PROJECTS ==============================
+       To add a project, copy one <article class="project"> block. -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-intro">Course and lab projects from my undergraduate studies. Each one links to its code on GitHub.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <svg class="icon project-icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+          <div>
+            <h3 class="project-title"><a href="https://github.com/avishek-debnath/Driver-Drowsiness-Detection-Peripheral-Lab-Project" target="_blank" rel="noopener">Hybrid Driver Drowsiness Detection &amp; Active Mitigation System</a></h3>
+            <p class="project-desc">An ESP32-CAM prototype that detects closed eyes with a CNN and DLIB facial landmarks, then triggers alerts and automatic speed control.</p>
+            <p class="project-tech">ESP32-CAM, CNN, DLIB</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg class="icon project-icon" aria-hidden="true"><use href="#i-board"></use></svg>
+          <div>
+            <h3 class="project-title"><a href="https://github.com/avishek-debnath/Quoridor-Adversarial-AI-Game" target="_blank" rel="noopener">Quoridor, an Adversarial AI Game</a></h3>
+            <p class="project-desc">The Quoridor board game in Python with a Minimax opponent that uses alpha-beta pruning, A* pathfinding and fuzzy-logic heuristic tuning.</p>
+            <p class="project-tech">Python, Minimax, A*, fuzzy logic</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg class="icon project-icon" aria-hidden="true"><use href="#i-cube"></use></svg>
+          <div>
+            <h3 class="project-title"><a href="https://github.com/avishek-debnath/3D-RV-Simulator" target="_blank" rel="noopener">Interactive 3D RV Simulator</a></h3>
+            <p class="project-desc">A first-person 3D recreational vehicle with four interior zones, texture mapping, Bézier curves, recursive fractal trees, and directional, point and spot lights.</p>
+            <p class="project-tech">C++, OpenGL 3.3, GLSL, GLFW</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg class="icon project-icon" aria-hidden="true"><use href="#i-matrix"></use></svg>
+          <div>
+            <h3 class="project-title"><a href="https://github.com/avishek-debnath/FPGA-Matrix-Computation" target="_blank" rel="noopener">FPGA-Based Matrix Computation System</a></h3>
+            <p class="project-desc">A matrix calculator on an FPGA with UART keyboard input, VGA display output, a custom finite state machine and arithmetic modules.</p>
+            <p class="project-tech">Verilog HDL, Xilinx Vivado, UART, VGA</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg class="icon project-icon" aria-hidden="true"><use href="#i-globe"></use></svg>
+          <div>
+            <h3 class="project-title"><a href="https://github.com/avishek-debnath/DNS-Spoofing-Simulation" target="_blank" rel="noopener">DNS Simulation &amp; Spoofing Attack Analysis</a></h3>
+            <p class="project-desc">A network simulation of DNS resolution and cache poisoning attacks.</p>
+            <p class="project-tech">OMNeT++, C++</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg class="icon project-icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+          <div>
+            <h3 class="project-title"><a href="https://github.com/avishek-debnath/MediConnect" target="_blank" rel="noopener">MediConnect</a></h3>
+            <p class="project-desc">An Android clinic management app with a Firebase backend and a symptom assistant built on a large language model API.</p>
+            <p class="project-tech">Java, Android, Firebase</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg class="icon project-icon" aria-hidden="true"><use href="#i-note"></use></svg>
+          <div>
+            <h3 class="project-title"><a href="https://github.com/avishek-debnath/NoteNexus-iOS-Application" target="_blank" rel="noopener">NoteNexus</a></h3>
+            <p class="project-desc">A note-taking app for iOS.</p>
+            <p class="project-tech">Swift, iOS</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg class="icon project-icon" aria-hidden="true"><use href="#i-book"></use></svg>
+          <div>
+            <h3 class="project-title"><a href="https://github.com/avishek-debnath/BookVault" target="_blank" rel="noopener">BookVault</a></h3>
+            <p class="project-desc">A book ordering and inventory web application.</p>
+            <p class="project-tech">Laravel, PHP, MySQL</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="more-link"><a href="https://github.com/avishek-debnath" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>All repositories on GitHub</a></p>
+    </div>
+  </section>
+
+  <!-- ============================== EDUCATION ============================== -->
+  <section class="section" id="education" aria-labelledby="education-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="education-title">Education</h2>
+      </div>
+
+      <div class="edu-grid">
+        <div class="degree">
+          <h3 class="degree-title">B.Sc. in Computer Science and Engineering</h3>
+          <p class="degree-school">Khulna University of Engineering &amp; Technology (KUET), Khulna, Bangladesh</p>
+          <p class="degree-dates">December 2021 to July 2026</p>
+          <!-- To show your CGPA, remove the comment marks around the next line.
+          <p class="degree-dates">CGPA 3.49 out of 4.00</p>
+          -->
+          <p class="degree-note">Thesis on privacy-preserving federated learning for medical image classification, supervised by Md. Nazirul Hasan Shawon.</p>
+        </div>
+
+        <div>
+          <h3 class="sub-head sub-head--tight">Honors</h3>
+          <ul class="plain-list">
+            <li>University Merit Scholarship in every academic term at KUET</li>
+            <li>GPA 5.00 out of 5.00 in the Higher Secondary Certificate (Notre Dame College, Dhaka) and the Secondary School Certificate (St. Joseph Higher Secondary School, Dhaka)</li>
+            <li>Education Board Scholarship in the Junior School Certificate examination</li>
+            <li>Award of Merit for examination performance, St. Joseph Higher Secondary School</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="edu-grid edu-grid--lower">
+        <div>
+          <h3 class="sub-head sub-head--tight">Selected coursework</h3>
+          <dl class="kv">
+            <div><dt>Machine learning and data</dt><dd>Machine Learning, Artificial Intelligence, Data Mining, Natural Language Processing, Applied Statistics and Queuing Theory</dd></div>
+            <div><dt>Systems and security</dt><dd>Computer and Network Security, Computer Networks, Operating Systems, Embedded Systems, Digital System Design, Computer Graphics, High Performance Computing</dd></div>
+            <div><dt>Theory and mathematics</dt><dd>Algorithm Analysis and Design, Theory of Computation, Numerical Methods, Fourier Analysis and Linear Algebra</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <h3 class="sub-head sub-head--tight">Technical skills</h3>
+          <dl class="kv">
+            <div><dt>Languages</dt><dd>Python, C/C++, Java, Swift, PHP, JavaScript, GLSL</dd></div>
+            <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, timm, OpenCV, scikit-learn, NumPy, SciPy, Matplotlib</dd></div>
+            <div><dt>Privacy</dt><dd>Opacus for differential privacy, TenSEAL for homomorphic encryption</dd></div>
+            <div><dt>Hardware and simulation</dt><dd>Verilog HDL, Xilinx Vivado, OMNeT++, Cisco Packet Tracer, Proteus, Arduino IDE</dd></div>
+            <div><dt>Tools</dt><dd>Git, LaTeX, Google Colab, Android Studio, Firebase, Laravel, OpenGL</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h3 class="sub-head">Activities</h3>
+      <ul class="plain-list plain-list--wide">
+        <li>Competitive programming on Codeforces and in contests organized by the KUET CSE department</li>
+        <li>Helped organize KUET CSE department fests</li>
+        <li>Member of a cultural club at KUET</li>
+        <li>Taught students as a private tutor</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== CONTACT ============================== -->
+  <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="contact-title">Contact</h2>
+        <p class="section-intro">I am applying for PhD positions starting in Fall 2027. If you work on related problems, I would be glad to hear from you.</p>
+      </div>
+      <p class="contact-email">
+        <a href="mailto:avishek7056@gmail.com">avishek7056@gmail.com</a>
+        <button class="pub-btn copy-btn" type="button" data-copy="avishek7056@gmail.com" data-copied="Email address copied"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy</button>
+      </p>
+      <ul class="contact-links" role="list">
+        <li><a href="https://github.com/avishek-debnath" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/avishek-debnath-2945843b9" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.researchgate.net/profile/Avishek-Debnath-4" target="_blank" rel="noopener">ResearchGate</a></li>
+        <!-- GOOGLE SCHOLAR: remove the comment lines around the next line and paste your profile address.
+        <li><a href="https://scholar.google.com/citations?user=PASTE_YOUR_ID" target="_blank" rel="noopener">Google Scholar</a></li>
+        -->
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Avishek Debnath</p>
+    <p>Last updated December 2026</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="viewer" id="figure-viewer" aria-label="Figure">
+  <button class="icon-btn viewer-close" type="button" aria-label="Close figure"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <figure class="viewer-figure">
+    <div class="viewer-plate"></div>
+    <figcaption class="viewer-caption"></figcaption>
+  </figure>
+</dialog>
+
+</body>
+</html>
