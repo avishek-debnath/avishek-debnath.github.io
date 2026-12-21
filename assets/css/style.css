@@ -753,6 +753,14 @@ html:not(.js) .typed-line { display: none; }
   line-height: 1.35;
   letter-spacing: -.005em;
 }
+.pub-title-link { color: inherit; text-decoration: none; }
+.pub-title-link:hover,
+.pub-title-link:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
 .pub-authors { margin-top: .45rem; font-size: 1.0625rem; color: var(--ink-2); }
 .me { color: var(--ink); font-weight: 600; }
 .pub-venue { margin-top: .15rem; font-size: 1.0625rem; font-style: italic; line-height: 1.5; color: var(--ink-2); }

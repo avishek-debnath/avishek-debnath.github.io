@@ -331,15 +331,37 @@
   }
 
   /* ---------- Show PDF, CV and certificate buttons only when the file exists ---------- */
+  /* Each file is checked once. The answer is true (uploaded), false (missing)
+     or null (could not tell, for example offline or opened from disk). */
+  var fileChecks = {};
+  var fileExists = function (url) {
+    if (!fileChecks[url]) {
+      fileChecks[url] = fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (res) {
+        if (res.ok) return true;
+        if (res.status === 405 || res.status === 501) {
+          return fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok; });
+        }
+        return false;
+      }).catch(function () { return null; });
+    }
+    return fileChecks[url];
+  };
+
   $$('[data-requires-file]').forEach(function (el) {
     var url = el.getAttribute('href');
     if (!url || !window.fetch) return;
-    var show = function () { el.classList.add('is-available'); };
-    fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (res) {
-      if (res.ok) return show();
-      if (res.status === 405 || res.status === 501) {
-        return fetch(url, { cache: 'no-store' }).then(function (r) { if (r.ok) show(); });
-      }
-    }).catch(function () { /* offline or opened from disk: keep hidden */ });
+    fileExists(url).then(function (ok) { if (ok) el.classList.add('is-available'); });
+  });
+
+  /* ---------- Paper titles open the PDF; the title stays plain text until the PDF is uploaded ---------- */
+  $$('a[data-title-pdf]').forEach(function (link) {
+    var url = link.getAttribute('href');
+    if (!url || !window.fetch) return;
+    fileExists(url).then(function (ok) {
+      if (ok !== false) return;
+      var parent = link.parentNode;
+      while (link.firstChild) parent.insertBefore(link.firstChild, link);
+      parent.removeChild(link);
+    });
   });
 })();
