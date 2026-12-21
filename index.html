@@ -32,7 +32,7 @@
   <link rel="preload" href="assets/fonts/newsreader-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The ?v= number makes browsers load the new file after an update. Raise it when you change style.css or main.js. -->
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 
   <!-- Applies the saved light or dark theme before the page is drawn, so it never flashes -->
   <script>
@@ -45,7 +45,7 @@
       } catch (e) {}
     })();
   </script>
-  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 
   <script type="application/ld+json">
   {
@@ -170,20 +170,33 @@
         <p class="hero-meta">B.Sc. in Computer Science and Engineering, Khulna University of Engineering &amp; Technology (KUET), Bangladesh, 2026</p>
         <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Applying for PhD positions starting in Fall 2027</p>
 
-        <div class="hero-actions">
-          <!-- This button appears by itself once cv/Avishek_Debnath_CV.pdf is uploaded -->
-          <a class="btn btn-primary" href="cv/Avishek_Debnath_CV.pdf" target="_blank" rel="noopener" data-requires-file>
-            <svg class="icon" aria-hidden="true"><use href="#i-cv"></use></svg>Download CV
-          </a>
-          <!-- EMAIL. On a computer this opens a new Gmail message to you in a new tab. On a phone or tablet main.js turns it
-               into a mailto: link, which opens the phone's mail app (Gmail on most Android phones) with your address filled in. -->
-          <a class="btn" href="https://mail.google.com/mail/u/0/?to=avishek7056@gmail.com&amp;tf=cm" target="_blank" rel="noopener" data-email="avishek7056@gmail.com">
-            <svg class="icon icon-brand" aria-hidden="true"><use href="#i-gmail"></use></svg>Email
-          </a>
-          <a class="btn" href="https://github.com/avishek-debnath" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/avishek-debnath-2945843b9" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-          <a class="btn" href="https://www.researchgate.net/profile/Avishek-Debnath-4" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-researchgate"></use></svg>ResearchGate</a>
-          <a class="btn" href="https://scholar.google.com/citations?user=ex6IkDQAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-scholar"></use></svg>Google Scholar</a>
+        <div class="hero-links">
+          <div class="hero-actions">
+            <!-- The buttons are in two groups, three and two. On a narrow screen the second group moves under the first
+                 as a whole, so one button is never left alone on a line. A new button goes inside one of the groups. -->
+            <div class="hero-group">
+              <!-- EMAIL. On a computer this opens a new Gmail message to you in a new tab. On a phone or tablet main.js turns it
+                   into a mailto: link, which opens the phone's mail app (Gmail on most Android phones) with your address filled in. -->
+              <a class="btn" href="https://mail.google.com/mail/u/0/?to=avishek7056@gmail.com&amp;tf=cm" target="_blank" rel="noopener" data-email="avishek7056@gmail.com">
+                <svg class="icon icon-brand" aria-hidden="true"><use href="#i-gmail"></use></svg>Email
+              </a>
+              <a class="btn" href="https://github.com/avishek-debnath" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
+              <a class="btn" href="https://www.linkedin.com/in/avishek-debnath-2945843b9" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
+            </div>
+            <div class="hero-group">
+              <a class="btn" href="https://www.researchgate.net/profile/Avishek-Debnath-4" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-researchgate"></use></svg>ResearchGate</a>
+              <a class="btn" href="https://scholar.google.com/citations?user=ex6IkDQAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-scholar"></use></svg>Google Scholar</a>
+            </div>
+          </div>
+
+          <!-- CV. This block appears by itself once cv/Avishek_Debnath_CV.pdf is uploaded.
+               When you upload a new CV, change the month in the line under the button. -->
+          <div class="hero-cv" data-file-group>
+            <a class="btn btn-primary" href="cv/Avishek_Debnath_CV.pdf" target="_blank" rel="noopener" data-requires-file>
+              <svg class="icon" aria-hidden="true"><use href="#i-cv"></use></svg>Download CV
+            </a>
+            <p class="hero-cv-note">Two-page PDF, updated December 2026</p>
+          </div>
         </div>
 
         <p class="interests"><span class="interests-label">Research interests</span> Medical image analysis, lightweight deep learning, computer vision, trustworthy machine learning, federated learning and data-centric AI</p>
@@ -290,7 +303,7 @@
           <div class="pub-body">
             <h3 class="pub-title"><a class="pub-title-link" href="papers/smc2026.pdf" target="_blank" rel="noopener" data-title-pdf>Real-Time Driver Drowsiness Detection Using Lightweight Deep Learning for Edge Deployment</a></h3>
             <p class="pub-authors"><span class="me">Avishek Debnath</span>, Sajib Biswas</p>
-            <p class="pub-venue">2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC), Bellevue, WA, USA, pp. 2178-2183</p>
+            <p class="pub-venue">2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC), Bellevue, WA, USA, October 2026, pp. 2178&ndash;2183</p>
             <p class="pub-tags"><span class="status status--published">Published in IEEE Xplore</span><span class="theme-tag" data-theme-color="efficiency">Efficient models</span></p>
             <p class="pub-result">99.02% accuracy with 1.11M parameters at over 31 frames per second on a standard CPU.</p>
             <div class="pub-actions">
@@ -628,7 +641,7 @@
       </p>
       <p class="contact-phone">
         <svg class="icon" aria-hidden="true"><use href="#i-call"></use></svg>
-        <a href="tel:+8801863156826">+880&nbsp;1863&#8209;156826</a>
+        <a href="tel:+8801863156826"><span class="tel-plus">+</span>880&nbsp;1863<span class="tel-dash">-</span>156826</a>
       </p>
       <ul class="contact-links" role="list">
         <li><a href="https://github.com/avishek-debnath" target="_blank" rel="noopener"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a></li>

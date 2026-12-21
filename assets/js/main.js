@@ -368,10 +368,16 @@
     return fileChecks[url];
   };
 
+  /* A wrapper marked data-file-group (the CV block with its note) is shown together with its button */
   $$('[data-requires-file]').forEach(function (el) {
     var url = el.getAttribute('href');
     if (!url || !window.fetch) return;
-    fileExists(url).then(function (ok) { if (ok) el.classList.add('is-available'); });
+    fileExists(url).then(function (ok) {
+      if (!ok) return;
+      el.classList.add('is-available');
+      var group = el.closest ? el.closest('[data-file-group]') : null;
+      if (group) group.classList.add('is-available');
+    });
   });
 
   /* ---------- Paper titles open the PDF; the title stays plain text until the PDF is uploaded ---------- */

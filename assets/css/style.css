@@ -492,11 +492,43 @@ html:not(.js) .typed-line { display: none; }
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
-.hero-actions {
+/* Profile buttons, with the CV block under them.
+   On a wide screen the five buttons sit in one row and the CV block is centred under that row.
+   The buttons come in two groups (three and two), so when a narrow screen makes the row wrap,
+   the second group moves under the first as a whole and no button is left alone on a line. */
+.hero-links {
   margin-top: 1.75rem;
+  width: fit-content;
+  max-width: 100%;
+}
+.hero-actions {
+  margin-top: 1.75rem; /* the 404 page uses this row on its own */
   display: flex;
   flex-wrap: wrap;
   gap: .6rem;
+}
+.hero-links .hero-actions {
+  margin-top: 0;
+  justify-content: center;
+}
+.hero-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+}
+.hero-cv {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  text-align: center;
+}
+.hero-cv-note {
+  font-family: var(--sans);
+  font-size: .8125rem;
+  color: var(--ink-3);
 }
 
 .btn {
@@ -565,6 +597,23 @@ html:not(.js) .typed-line { display: none; }
 @media (min-width: 60rem) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 4.5rem; }
   .portrait { order: 0; justify-self: end; }
+}
+/* Small laptops, and tablets held sideways: a slightly smaller photo and gap, and slightly
+   narrower buttons, keep the five buttons in one row */
+@media (min-width: 60rem) and (max-width: 67.4375rem) {
+  .hero-grid { gap: 3rem; }
+  .portrait { width: 11rem; }
+  .hero-links .hero-actions, .hero-group { gap: .5rem; }
+  .hero-group .btn { padding-inline: .75rem; }
+}
+/* Phones: slightly narrower buttons, so the row of three still fits */
+@media (max-width: 24.9375rem) {
+  .hero-links .hero-actions, .hero-group { gap: .4rem; }
+  .hero-group .btn { padding-inline: .7rem; gap: .4rem; }
+}
+/* Very narrow phones: the buttons flow freely in rows of two, two and one */
+@media (max-width: 22.1875rem) {
+  .hero-group { display: contents; }
 }
 
 /* ---------- Sections ---------- */
@@ -1013,13 +1062,22 @@ html:not(.js) .typed-line { display: none; }
   font-size: 1.125rem;
 }
 .contact-phone .icon { width: 1.2rem; height: 1.2rem; color: var(--ink-3); }
+/* The number uses the serif of the email address above it, whose digits can be proportional,
+   so a "1" does not leave gaps the way the fixed-width digits of the sans font do */
 .contact-phone a {
   color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.375rem;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums proportional-nums;
+  white-space: nowrap;
   text-decoration: none;
 }
 .contact-phone a:hover { color: var(--accent); text-decoration: underline; }
+/* The serif centres "+" and "-" on the small letters, so next to figures they sit low.
+   These two rules lift them to the middle of the figures, and make the "+" a little larger. */
+.tel-plus { position: relative; top: -.075em; font-size: 1.15em; }
+.tel-dash { position: relative; top: -.12em; }
 
 .contact-links {
   list-style: none;
@@ -1038,6 +1096,15 @@ html:not(.js) .typed-line { display: none; }
   font-weight: 500;
 }
 .contact-links .icon { width: 1.125rem; height: 1.125rem; color: var(--ink); }
+/* Phones: the four links sit in two tidy columns, two and two, instead of leaving one alone on a line */
+@media (max-width: 37.4375rem) {
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: .6rem 1.5rem;
+  }
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -1050,7 +1117,8 @@ html:not(.js) .typed-line { display: none; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
 
 /* ---------- Files that are not uploaded yet stay hidden ---------- */
-.js [data-requires-file]:not(.is-available) { display: none !important; }
+.js [data-requires-file]:not(.is-available),
+.js [data-file-group]:not(.is-available) { display: none !important; }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -1144,7 +1212,7 @@ html.viewer-open { overflow: hidden; }
 }
 
 @media print {
-  .site-header, .skip-link, .hero-actions, .pub-actions, .pub-panel, .pub-fig,
+  .site-header, .skip-link, .hero-links, .hero-actions, .pub-actions, .pub-panel, .pub-fig,
   .toast, .viewer, .more-link, .copy-btn, .portrait, .contact-links, .typed { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .section { border-top: 0; padding-block: 1rem; }
