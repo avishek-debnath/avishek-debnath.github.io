@@ -5,6 +5,7 @@
   var root = document.documentElement;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
 
   /* ---------- Toast message ---------- */
   var toastEl = $('#toast');
@@ -131,8 +132,6 @@
 
   /* ---------- Highlight the section in view ---------- */
   var navLinks = nav ? $$('a[href^="#"]', nav) : [];
-  var linkFor = {};
-  navLinks.forEach(function (a) { linkFor[a.getAttribute('href').slice(1)] = a; });
 
   if ('IntersectionObserver' in window && navLinks.length) {
     var visible = {};
@@ -149,11 +148,138 @@
         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(linkFor).forEach(function (id) {
-      var section = document.getElementById(id);
+    navLinks.forEach(function (a) {
+      var section = document.getElementById(a.getAttribute('href').slice(1));
       if (section) spy.observe(section);
     });
   }
+
+  /* ---------- Moving text in the intro: typed letter by letter, then erased, then the next sentence ---------- */
+  (function typedLine() {
+    var box = $('[data-typed]');
+    if (!box) return;
+    var out = $('.typed-text', box);
+    var phrases = $$('.typed-source > span', box)
+      .map(function (s) { return s.textContent.replace(/\s+/g, ' ').trim(); })
+      .filter(function (s) { return s.length > 0; });
+    if (!out || !phrases.length) return;
+
+    var TYPE = 75, JITTER = 45, ERASE = 32, HOLD = 1900, GAP = 450, START = 650;
+
+    // An invisible copy of the line, used to measure each sentence
+    var meter = document.createElement('span');
+    var meterText = document.createElement('span');
+    meter.className = 'typed-meter';
+    meter.setAttribute('aria-hidden', 'true');
+    meter.appendChild(meterText);
+    box.appendChild(meter);
+
+    var widths = [];
+    function measure() {
+      var tallest = 0;
+      meter.style.whiteSpace = 'nowrap';
+      widths = phrases.map(function (p) {
+        meterText.textContent = p;
+        return meterText.getBoundingClientRect().width;
+      });
+      meter.style.whiteSpace = 'normal';
+      phrases.forEach(function (p) {
+        meterText.textContent = p + '\u2003';
+        tallest = Math.max(tallest, meter.getBoundingClientRect().height);
+      });
+      meterText.textContent = '';
+      if (tallest > 0) box.style.minHeight = Math.ceil(tallest) + 'px';
+    }
+    function fitColors(index) {
+      var w = Math.round(widths[index] || 0);
+      if (w > 0) out.style.setProperty('--typed-w', w + 'px');
+    }
+
+    measure();
+
+    if (reduceMotion) {
+      out.textContent = phrases[0];
+      fitColors(0);
+      box.classList.add('is-static');
+      return;
+    }
+
+    var index = 0, shown = 0, erasing = false, timer = null, running = false;
+    var inView = true;
+
+    function schedule(ms) {
+      clearTimeout(timer);
+      timer = setTimeout(step, ms);
+    }
+
+    function step() {
+      timer = null;
+      if (!running) return;
+      var full = phrases[index];
+      if (!erasing) {
+        shown += 1;
+        out.textContent = full.slice(0, shown);
+        if (shown >= full.length) {
+          erasing = true;
+          box.classList.remove('is-typing');
+          schedule(HOLD);
+        } else {
+          box.classList.add('is-typing');
+          schedule(TYPE + Math.random() * JITTER);
+        }
+        return;
+      }
+      shown -= 1;
+      out.textContent = full.slice(0, Math.max(shown, 0));
+      if (shown <= 0) {
+        shown = 0;
+        erasing = false;
+        index = (index + 1) % phrases.length;
+        fitColors(index);
+        box.classList.remove('is-typing');
+        schedule(GAP);
+      } else {
+        box.classList.add('is-typing');
+        schedule(ERASE);
+      }
+    }
+
+    // Runs only while the line is on screen and the tab is open
+    function update() {
+      var shouldRun = inView && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        schedule(shown === 0 && !erasing ? START : 400);
+      } else if (!shouldRun && running) {
+        running = false;
+        clearTimeout(timer);
+        timer = null;
+        box.classList.remove('is-typing');
+      }
+    }
+
+    fitColors(0);
+    box.classList.add('is-ready');
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        update();
+      }).observe(box);
+    }
+    document.addEventListener('visibilitychange', update);
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { measure(); fitColors(index); }, 150);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { measure(); fitColors(index); });
+    }
+
+    update();
+  })();
 
   /* ---------- Abstract and BibTeX panels ---------- */
   $$('[data-panel-toggle]').forEach(function (btn) {
@@ -185,7 +311,9 @@
         img.decoding = 'async';
         plate.innerHTML = '';
         plate.appendChild(img);
-        caption.textContent = link.getAttribute('data-caption') || '';
+        var tpl = $('template.fig-caption', link);
+        if (tpl) caption.innerHTML = tpl.innerHTML;
+        else caption.textContent = link.getAttribute('data-caption') || '';
         viewer.setAttribute('aria-label', caption.textContent || 'Figure');
         root.classList.add('viewer-open');
         viewer.showModal();

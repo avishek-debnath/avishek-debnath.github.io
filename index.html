@@ -31,7 +31,8 @@
 
   <link rel="preload" href="assets/fonts/newsreader-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- The ?v= number makes browsers load the new file after an update. Raise it when you change style.css or main.js. -->
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 
   <!-- Applies the saved light or dark theme before the page is drawn, so it never flashes -->
   <script>
@@ -44,7 +45,7 @@
       } catch (e) {}
     })();
   </script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -74,6 +75,7 @@
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-privacy" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/><path d="M12 14.6v2.4"/></symbol>
   <symbol id="i-efficiency" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.6"/><path d="M10.2 10.2h3.6v3.6h-3.6z"/><path d="M9.5 3.8V7M14.5 3.8V7M9.5 17v3.2M14.5 17v3.2M3.8 9.5H7M3.8 14.5H7M17 9.5h3.2M17 14.5h3.2"/></symbol>
+  <symbol id="i-augment" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6l2.5 2.5"/><path d="M20.5 3.5v5h-5"/><path d="M8 12h7M12.5 9.5 15 12l-2.5 2.5"/></symbol>
   <symbol id="i-evaluation" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/><path d="m7.9 10.7 1.9 1.9 3.3-3.5"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-matrix" viewBox="0 0 24 24"><path d="M7.5 4H5v16h2.5M16.5 4H19v16h-2.5"/><g fill="currentColor" stroke="none"><circle cx="9.6" cy="8.4" r="1.05"/><circle cx="14.4" cy="8.4" r="1.05"/><circle cx="9.6" cy="12" r="1.05"/><circle cx="14.4" cy="12" r="1.05"/><circle cx="9.6" cy="15.6" r="1.05"/><circle cx="14.4" cy="15.6" r="1.05"/></g></symbol>
@@ -85,6 +87,7 @@
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.5 3.5 4.5v14c4 0 6.5.6 8.5 2.1 2-1.5 4.5-2.1 8.5-2.1v-14c-4 0-6.5.6-8.5 2.1z"/><path d="M12 6.6v14"/></symbol>
   <symbol id="i-cv" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M12.5 10.5v6M10 14l2.5 2.5L15 14"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M8.2 3.5H5.6a1.9 1.9 0 0 0-1.9 2.1 16.3 16.3 0 0 0 14.7 14.7 1.9 1.9 0 0 0 2.1-1.9v-2.6l-4.3-1.8-2.1 2.1a12.4 12.4 0 0 1-4.5-4.5l2.1-2.1z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.9 7.9 0 0 1 9.4 4.5a7.9 7.9 0 1 0 10.1 10.1z"/></symbol>
@@ -98,17 +101,19 @@
 
 <header class="site-header" id="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href="#about">
       <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-        <path class="arc arc--privacy" d="M12.89 1.84A10.2 10.2 0 0 1 21.24 16.31"/>
-        <path class="arc arc--efficiency" d="M20.36 17.85A10.2 10.2 0 0 1 3.64 17.85"/>
-        <path class="arc arc--evaluation" d="M2.76 16.31A10.2 10.2 0 0 1 11.11 1.84"/>
+        <path class="arc arc--privacy" d="M17.41 3.35A10.2 10.2 0 0 1 22.10 13.42"/>
+        <path class="arc arc--efficiency" d="M20.65 17.41A10.2 10.2 0 0 1 10.58 22.10"/>
+        <path class="arc arc--augmentation" d="M6.59 20.65A10.2 10.2 0 0 1 1.90 10.58"/>
+        <path class="arc arc--evaluation" d="M3.35 6.59A10.2 10.2 0 0 1 13.42 1.90"/>
       </svg>
       <span>Avishek Debnath</span>
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label="Sections">
       <ul>
+        <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -132,11 +137,25 @@
 
 <main id="main">
 
-  <!-- ============================== INTRO ============================== -->
-  <section class="hero" id="top" aria-labelledby="hero-name">
+  <!-- ============================== ABOUT ============================== -->
+  <section class="hero" id="about" aria-labelledby="hero-name">
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1 id="hero-name">Avishek Debnath</h1>
+
+        <!-- MOVING TEXT. The four sentences below are typed one after another, letter by letter, and then repeat.
+             To change the text, edit these lines. You can add or remove a line too. -->
+        <p class="typed" data-typed>
+          <span class="sr-only typed-source">
+            <span>Hello, I am Avishek.</span>
+            <span>I am a PhD applicant for Fall 2027.</span>
+            <span>I work on private, efficient and reliable AI.</span>
+            <span>Welcome to my website.</span>
+          </span>
+          <span class="typed-line" aria-hidden="true"><span class="typed-text"></span><span class="typed-caret"></span></span>
+          <noscript><span class="typed-static">Hello, I am Avishek.</span></noscript>
+        </p>
+
         <p class="hero-lede">I build machine learning systems that keep sensitive data private, run on low-cost devices, and are evaluated honestly before anyone relies on them.</p>
 
         <p class="hero-meta">B.Sc. in Computer Science and Engineering, Khulna University of Engineering &amp; Technology (KUET), Bangladesh, 2026</p>
@@ -163,9 +182,10 @@
 
       <div class="portrait">
         <svg class="portrait-ring" viewBox="0 0 100 100" aria-hidden="true">
-          <path class="arc arc--privacy" d="M54.18 2.18A48 48 0 0 1 93.50 70.29"/>
-          <path class="arc arc--efficiency" d="M89.32 77.53A48 48 0 0 1 10.68 77.53"/>
-          <path class="arc arc--evaluation" d="M6.50 70.29A48 48 0 0 1 45.82 2.18"/>
+          <path class="arc arc--privacy" d="M69.52 6.15A48 48 0 0 1 96.14 63.23"/>
+          <path class="arc arc--efficiency" d="M93.85 69.52A48 48 0 0 1 36.77 96.14"/>
+          <path class="arc arc--augmentation" d="M30.48 93.85A48 48 0 0 1 3.86 36.77"/>
+          <path class="arc arc--evaluation" d="M6.15 30.48A48 48 0 0 1 63.23 3.86"/>
         </svg>
         <picture>
           <source srcset="assets/img/avishek-debnath.webp" type="image/webp">
@@ -180,7 +200,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="research-title">Research</h2>
-        <p class="section-intro">Three questions run through my work. Can a model learn from data that has to stay private? Can it run well on cheap hardware? Do our benchmarks measure what we think they measure?</p>
+        <p class="section-intro">Four questions run through my work. Can a model learn from data that has to stay private? Can it run well on cheap hardware? Does data augmentation respect the physics of the data? Do benchmark scores measure what we think they measure?</p>
       </div>
 
       <div class="themes">
@@ -206,14 +226,25 @@
           </div>
         </article>
 
-        <article class="theme" data-theme-color="evaluation">
+        <article class="theme" data-theme-color="augmentation">
           <div class="theme-main">
-            <h3 class="theme-title"><svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>Reliable evaluation</h3>
-            <p>A benchmark score is only as good as the data and code behind it. I found that the augmentation code released with the Next Day Wildfire Spread benchmark corrupts the wind input in 94.6% of training samples per epoch, and designed a positive control that exposes the cost <a class="cite" href="#pub-icrest2027" aria-label="Paper 3">[3]</a>. In public plant disease datasets, I found photos of the same leaf on both sides of random train and test splits <a class="cite" href="#pub-iceeict2027" aria-label="Paper 4">[4]</a>.</p>
+            <h3 class="theme-title"><svg class="icon" aria-hidden="true"><use href="#i-augment"></use></svg>Physically consistent data augmentation</h3>
+            <p>Flipping or rotating a map is routine data augmentation, but it is valid only if directional inputs such as wind turn with the map. I audited this step in the Next Day Wildfire Spread benchmark and found that the released code updates the wind direction after normalizing it, which corrupts the wind input of 94.6% of training samples in every epoch. A positive control in which the wind drives the fire exposes the cost, and physically consistent augmentation avoids it <a class="cite" href="#pub-icrest2027" aria-label="Paper 3">[3]</a>.</p>
           </div>
           <div class="theme-note">
-            <p><strong>About 30% lower AUC-PR</strong> from inconsistent augmentation when wind drives the fire.</p>
-            <p><strong>42% to 73% of test images</strong> leaked under random splits in four of five plant disease datasets.</p>
+            <p><strong>About 30% lower AUC-PR</strong> for the inconsistent pipelines when the wind drives the fire.</p>
+            <p class="note-small">Consistent augmentation also improves a lightweight network by 12%.</p>
+          </div>
+        </article>
+
+        <article class="theme" data-theme-color="evaluation">
+          <div class="theme-main">
+            <h3 class="theme-title"><svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>Leakage-free evaluation</h3>
+            <p>A test score means little if the test images are copies of training images. Many public plant disease datasets hold several photos of the same leaf, so a random split puts copies of one specimen on both sides. I built a three-stage near-duplicate detector to audit five benchmarks, and measured how much this leakage inflates accuracy and distorts the ranking of models <a class="cite" href="#pub-iceeict2027" aria-label="Paper 4">[4]</a>.</p>
+          </div>
+          <div class="theme-note">
+            <p><strong>42% to 73% of test images</strong> leaked under random splits in four of five datasets.</p>
+            <p class="note-small">Leakage inflated accuracy by up to 19.4 points.</p>
           </div>
         </article>
       </div>
@@ -229,6 +260,7 @@
   <!-- ============================== PUBLICATIONS ==============================
        Each paper is one <li class="pub"> block. To add a paper, copy a whole block,
        change the text, and give it the next number.
+       The text inside <template class="fig-caption"> is the caption shown under the enlarged figure.
        PDF buttons stay hidden until the file exists in the papers folder. -->
   <section class="section" id="publications" aria-labelledby="publications-title">
     <div class="wrap">
@@ -241,9 +273,10 @@
         <!-- [1] SMC 2026 -->
         <li class="pub" id="pub-smc2026">
           <span class="pub-num" aria-hidden="true">[1]</span>
-          <a class="pub-fig" href="assets/img/papers/smc2026.webp" data-caption="Fig. 1. Overview of the proposed drowsiness detection pipeline. Raw video frames are processed through preprocessing, Haar Cascade-based face and eye localization, feature extraction with 20% padding, MobileViTv2 classification, and temporal optimization logic with frame skipping and consecutive closure counting to trigger an audible alarm." aria-label="Enlarge the main figure of paper 1">
+          <a class="pub-fig" href="assets/img/papers/smc2026.webp" aria-label="Enlarge Fig. 1 of paper 1">
             <img src="assets/img/papers/smc2026-thumb.webp" width="640" height="314" loading="lazy" alt="Pipeline of the drowsiness detector, from grayscale conversion and Haar cascade eye detection to the MobileViTv2 classifier and the alarm logic">
             <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"></use></svg>
+            <template class="fig-caption">Fig. 1. Overview of the proposed drowsiness detection pipeline. Raw video frames are processed through preprocessing, Haar Cascade-based face and eye localization, feature extraction with 20% padding, MobileViTv2 classification, and temporal optimization logic with frame skipping and consecutive closure counting to trigger an audible alarm.</template>
           </a>
           <div class="pub-body">
             <h3 class="pub-title">Real-Time Driver Drowsiness Detection Using Lightweight Deep Learning for Edge Deployment</h3>
@@ -281,9 +314,10 @@
         <!-- [2] RAAICON 2026. When it appears in IEEE Xplore, change the status to "Published in IEEE Xplore" and add a DOI button like paper [1]. -->
         <li class="pub" id="pub-raaicon2026">
           <span class="pub-num" aria-hidden="true">[2]</span>
-          <a class="pub-fig" href="assets/img/papers/raaicon2026.webp" data-caption="Fig. 1. Overview of the proposed framework. (a) K = 3 clients surround an honest-but-curious server, and only ciphertexts cross the trust boundary. (b) Each client trains only the 2,564-parameter detached head under DP-SGD (ε = 0.75) and CKKS encryption." aria-label="Enlarge the main figure of paper 2">
+          <a class="pub-fig" href="assets/img/papers/raaicon2026.webp" aria-label="Enlarge Fig. 1 of paper 2">
             <img src="assets/img/papers/raaicon2026-thumb.webp" width="640" height="461" loading="lazy" alt="Federated topology with three hospital clients and an encrypted aggregation server, next to the five-step pipeline inside each client">
             <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"></use></svg>
+            <template class="fig-caption">Fig. 1: Overview of the proposed framework. (a) <i>K</i> = 3 clients surround an honest-but-curious server; only ciphertexts cross the trust boundary. (b) Each client trains only the 2,564-parameter detached head under DP-SGD (<i>ε</i> = 0.75) and CKKS encryption.</template>
           </a>
           <div class="pub-body">
             <h3 class="pub-title">A Triple-Layer Privacy-Preserving Federated Learning Framework for Secure Medical Image Classification</h3>
@@ -319,15 +353,16 @@
         <!-- [3] ICREST 2027. After the talk on January 5, 2027, change the status below to "Presented". -->
         <li class="pub" id="pub-icrest2027">
           <span class="pub-num" aria-hidden="true">[3]</span>
-          <a class="pub-fig" href="assets/img/papers/icrest2027.webp" data-caption="Fig. 1. The augmentation flaw. (a) Fire grows downwind under wind from 270°. (b) After a left-right mirror, consistent augmentation (D) turns the wind to 90°. (c) Leaving the wind value unchanged (B) teaches that fire grows upwind. (d) The released code (C) feeds z′ = 358.9, a value far outside the valid range. (e) Values reaching the network under C over the 16 flip and rotation cases." aria-label="Enlarge the main figure of paper 3">
+          <a class="pub-fig" href="assets/img/papers/icrest2027.webp" aria-label="Enlarge Fig. 1 of paper 3">
             <img src="assets/img/papers/icrest2027-thumb.webp" width="640" height="371" loading="lazy" alt="Diagram of a fire map under the original, consistent, unchanged and released augmentation, with a histogram of the wind values the network receives">
             <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"></use></svg>
+            <template class="fig-caption">Fig. 1. The augmentation flaw. The network receives the wind direction <i>θ</i> only as the normalized value <i>z</i> = (<i>θ</i> &minus; 190.3)/72.6, valid between &minus;2.62 and 2.34; letters name the training conditions of Section I. (a) Fire grows downwind under wind from 270&deg;. (b) After a left-right mirror, consistent augmentation (D) turns the wind to 90&deg;. (c) Leaving the wind value unchanged (B) teaches that fire grows upwind. (d) The released code (C) feeds <i>z</i>&prime; = 358.9, not an angle but a value far outside the valid range. (e) Values reaching the network under C over the 16 equally likely flip and rotation cases (uniform wind directions, log counts); D keeps every value inside the green valid range.</template>
           </a>
           <div class="pub-body">
             <h3 class="pub-title">Lost in Rotation: How Physically Inconsistent Augmentation Silently Erases Wind in Next-Day Wildfire Spread Prediction</h3>
             <p class="pub-authors"><span class="me">Avishek Debnath</span></p>
             <p class="pub-venue">2027 5th International Conference on Robotics, Electrical and Signal Processing Techniques (ICREST), technically co-sponsored by IEEE, Dhaka, Bangladesh, January 2027</p>
-            <p class="pub-tags"><span class="status status--accepted">Accepted, oral presentation</span><span class="theme-tag" data-theme-color="evaluation">Reliable evaluation</span></p>
+            <p class="pub-tags"><span class="status status--accepted">Accepted, oral presentation</span><span class="theme-tag" data-theme-color="augmentation">Consistent augmentation</span></p>
             <p class="pub-result">The released benchmark code corrupts the wind input in 94.6% of training samples per epoch.</p>
             <div class="pub-actions">
               <button class="pub-btn" type="button" aria-expanded="false" aria-controls="abs-icrest2027" data-panel-toggle>Abstract</button>
@@ -355,18 +390,20 @@
           </div>
         </li>
 
-        <!-- [4] ICEEICT 2027, under review. No figure, abstract or PDF until it is accepted.
+        <!-- [4] ICEEICT 2027, under review. No abstract, PDF or BibTeX until it is accepted.
              The update guide has the full block to paste in after acceptance. -->
-        <li class="pub pub--review" id="pub-iceeict2027">
+        <li class="pub" id="pub-iceeict2027">
           <span class="pub-num" aria-hidden="true">[4]</span>
-          <div class="pub-fig pub-fig--empty" aria-hidden="true">
-            <svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>
-          </div>
+          <a class="pub-fig" href="assets/img/papers/iceeict2027.webp" aria-label="Enlarge Fig. 1 of paper 4">
+            <img src="assets/img/papers/iceeict2027-thumb.webp" width="640" height="239" loading="lazy" alt="Leakage audit pipeline across five plant disease benchmarks, from candidate retrieval and pair verification to specimen groups and the comparison of random and grouped splits">
+            <svg class="icon zoom" aria-hidden="true"><use href="#i-zoom"></use></svg>
+            <template class="fig-caption">Fig. 1. Overview of the proposed leakage audit. Candidate pairs are retrieved in an embedding space, verified by geometric and photometric tests, and merged into specimen groups. Comparing a random split (copies of one specimen on both sides) with a leakage-free grouped split yields the leakage rate <i>L</i>, the accuracy inflation &Delta;, and the effect on model ranking.</template>
+          </a>
           <div class="pub-body">
             <h3 class="pub-title">Hidden Near-Duplicate Leakage Inflates Accuracy and Misleads Model Selection in Plant Disease Benchmarks</h3>
             <p class="pub-authors"><span class="me">Avishek Debnath</span>, Sajib Biswas</p>
             <p class="pub-venue">7th International Conference on Electrical Engineering and Information &amp; Communication Technology (ICEEICT 2027), technically co-sponsored by IEEE</p>
-            <p class="pub-tags"><span class="status status--review">Under review</span><span class="theme-tag" data-theme-color="evaluation">Reliable evaluation</span></p>
+            <p class="pub-tags"><span class="status status--review">Under review</span><span class="theme-tag" data-theme-color="evaluation">Leakage-free evaluation</span></p>
             <p class="pub-result">Random splits leak 42% to 73% of test images in four of five public plant disease datasets and inflate accuracy by up to 19.4 points.</p>
           </div>
         </li>
@@ -495,21 +532,34 @@
       </div>
 
       <div class="edu-grid">
-        <div class="degree">
-          <h3 class="degree-title">B.Sc. in Computer Science and Engineering</h3>
-          <p class="degree-school">Khulna University of Engineering &amp; Technology (KUET), Khulna, Bangladesh</p>
-          <p class="degree-dates">December 2021 to July 2026</p>
-          <!-- To show your CGPA, remove the comment marks around the next line.
-          <p class="degree-dates">CGPA 3.49 out of 4.00</p>
-          -->
-          <p class="degree-note">Thesis on privacy-preserving federated learning for medical image classification, supervised by Md. Nazirul Hasan Shawon.</p>
-        </div>
+        <ol class="timeline" role="list">
+          <li class="tl-item">
+            <h3 class="tl-title">B.Sc. in Computer Science and Engineering</h3>
+            <p class="tl-school">Khulna University of Engineering &amp; Technology (KUET), Khulna, Bangladesh</p>
+            <p class="tl-date">December 2021 to July 2026</p>
+            <!-- To show your CGPA, remove the comment marks around the next line.
+            <p class="tl-date">CGPA 3.49 out of 4.00</p>
+            -->
+            <p class="tl-note">Thesis on privacy-preserving federated learning for medical image classification, supervised by Md. Nazirul Hasan Shawon.</p>
+          </li>
+          <li class="tl-item">
+            <h3 class="tl-title">Higher Secondary Certificate (HSC)</h3>
+            <p class="tl-school">Notre Dame College, Dhaka, Bangladesh</p>
+            <p class="tl-date">2020</p>
+            <p class="tl-note">GPA 5.00 out of 5.00</p>
+          </li>
+          <li class="tl-item">
+            <h3 class="tl-title">Secondary School Certificate (SSC)</h3>
+            <p class="tl-school">St. Joseph Higher Secondary School, Dhaka, Bangladesh</p>
+            <p class="tl-date">2018</p>
+            <p class="tl-note">GPA 5.00 out of 5.00</p>
+          </li>
+        </ol>
 
         <div>
           <h3 class="sub-head sub-head--tight">Honors</h3>
           <ul class="plain-list">
             <li>University Merit Scholarship in every academic term at KUET</li>
-            <li>GPA 5.00 out of 5.00 in the Higher Secondary Certificate (Notre Dame College, Dhaka) and the Secondary School Certificate (St. Joseph Higher Secondary School, Dhaka)</li>
             <li>Education Board Scholarship in the Junior School Certificate examination</li>
             <li>Award of Merit for examination performance, St. Joseph Higher Secondary School</li>
           </ul>
@@ -521,7 +571,7 @@
           <h3 class="sub-head sub-head--tight">Selected coursework</h3>
           <dl class="kv">
             <div><dt>Machine learning and data</dt><dd>Machine Learning, Artificial Intelligence, Data Mining, Natural Language Processing, Applied Statistics and Queuing Theory</dd></div>
-            <div><dt>Systems and security</dt><dd>Computer and Network Security, Computer Networks, Operating Systems, Embedded Systems, Digital System Design, Computer Graphics, High Performance Computing</dd></div>
+            <div><dt>Systems, hardware and security</dt><dd>Computer Architecture, Microprocessors and Microcontrollers, Embedded Systems, Digital System Design, Mobile Computing, Operating Systems, Computer Networks, Computer and Network Security, Computer Graphics</dd></div>
             <div><dt>Theory and mathematics</dt><dd>Algorithm Analysis and Design, Theory of Computation, Numerical Methods, Fourier Analysis and Linear Algebra</dd></div>
           </dl>
         </div>
@@ -538,11 +588,11 @@
         </div>
       </div>
 
-      <h3 class="sub-head">Activities</h3>
+      <h3 class="sub-head">Extracurricular activities</h3>
       <ul class="plain-list plain-list--wide">
         <li>Competitive programming on Codeforces and in contests organized by the KUET CSE department</li>
         <li>Helped organize KUET CSE department fests</li>
-        <li>Member of a cultural club at KUET</li>
+        <li>Took part in cultural club activities at KUET</li>
         <li>Taught students as a private tutor</li>
       </ul>
     </div>
@@ -558,6 +608,10 @@
       <p class="contact-email">
         <a href="mailto:avishek7056@gmail.com">avishek7056@gmail.com</a>
         <button class="pub-btn copy-btn" type="button" data-copy="avishek7056@gmail.com" data-copied="Email address copied"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy</button>
+      </p>
+      <p class="contact-phone">
+        <svg class="icon" aria-hidden="true"><use href="#i-call"></use></svg>
+        <a href="tel:+8801863156826">+880&nbsp;1863&#8209;156826</a>
       </p>
       <ul class="contact-links" role="list">
         <li><a href="https://github.com/avishek-debnath" target="_blank" rel="noopener">GitHub</a></li>
