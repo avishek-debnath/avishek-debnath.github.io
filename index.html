@@ -32,7 +32,7 @@
   <link rel="preload" href="assets/fonts/newsreader-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The ?v= number makes browsers load the new file after an update. Raise it when you change style.css or main.js. -->
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 
   <!-- Applies the saved light or dark theme before the page is drawn, so it never flashes -->
   <script>
@@ -45,7 +45,7 @@
       } catch (e) {}
     })();
   </script>
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 
   <script type="application/ld+json">
   {
@@ -189,13 +189,11 @@
             </div>
           </div>
 
-          <!-- CV. This block appears by itself once cv/Avishek_Debnath_CV.pdf is uploaded.
-               When you upload a new CV, change the month in the line under the button. -->
+          <!-- CV. This button appears by itself once cv/Avishek_Debnath_CV.pdf is uploaded. -->
           <div class="hero-cv" data-file-group>
             <a class="btn btn-primary" href="cv/Avishek_Debnath_CV.pdf" target="_blank" rel="noopener" data-requires-file>
               <svg class="icon" aria-hidden="true"><use href="#i-cv"></use></svg>Download CV
             </a>
-            <p class="hero-cv-note">Two-page PDF, updated December 2026</p>
           </div>
         </div>
 
@@ -573,13 +571,13 @@
             <p class="tl-note">Thesis on privacy-preserving federated learning for medical image classification, supervised by Md. Nazirul Hasan Shawon.</p>
           </li>
           <li class="tl-item">
-            <h3 class="tl-title">Higher Secondary Certificate (HSC)</h3>
+            <h3 class="tl-title">Higher Secondary Certificate in Science</h3>
             <p class="tl-school">Notre Dame College, Dhaka, Bangladesh</p>
             <p class="tl-date">2020</p>
             <p class="tl-note">GPA 5.00 out of 5.00</p>
           </li>
           <li class="tl-item">
-            <h3 class="tl-title">Secondary School Certificate (SSC)</h3>
+            <h3 class="tl-title">Secondary School Certificate in Science</h3>
             <p class="tl-school">St. Joseph Higher Secondary School, Dhaka, Bangladesh</p>
             <p class="tl-date">2018</p>
             <p class="tl-note">GPA 5.00 out of 5.00</p>
@@ -587,12 +585,26 @@
         </ol>
 
         <div>
-          <h3 class="sub-head sub-head--tight">Honors</h3>
+          <h3 class="sub-head sub-head--tight">Achievements</h3>
           <ul class="plain-list">
-            <li>University Merit Scholarship in every academic term at KUET</li>
+            <li>Merit-based Technical Scholarship in every academic term at KUET</li>
+            <li>Presented research papers at two international IEEE conferences (SMC&nbsp;2026 and RAAICON&nbsp;2026)</li>
             <li>Education Board Scholarship in the Junior School Certificate examination</li>
             <li>Award of Merit for examination performance, St. Joseph Higher Secondary School</li>
           </ul>
+
+          <!-- IELTS. Results count for two years from the test date, so remove this block once you start your PhD,
+               or by November 2028 at the latest. -->
+          <h3 class="sub-head sub-head--test">Standardized test</h3>
+          <h4 class="test-name">IELTS Academic</h4>
+          <p class="tl-date">November 2026</p>
+          <dl class="bands">
+            <div class="band band--overall"><dt>Overall band</dt><dd>7.5</dd></div>
+            <div class="band"><dt>Listening</dt><dd>9.0</dd></div>
+            <div class="band"><dt>Reading</dt><dd>7.0</dd></div>
+            <div class="band"><dt>Writing</dt><dd>6.5</dd></div>
+            <div class="band"><dt>Speaking</dt><dd>6.5</dd></div>
+          </dl>
         </div>
       </div>
 
@@ -600,9 +612,10 @@
         <div>
           <h3 class="sub-head sub-head--tight">Selected coursework</h3>
           <dl class="kv">
-            <div><dt>Machine learning and data</dt><dd>Machine Learning, Artificial Intelligence, Data Mining, Natural Language Processing, Applied Statistics and Queuing Theory</dd></div>
+            <div><dt>Machine learning and data</dt><dd>Machine Learning, Artificial Intelligence, Data Mining, Database Systems, Natural Language Processing, Applied Statistics and Queuing Theory</dd></div>
             <div><dt>Systems, hardware and security</dt><dd>Computer Architecture, Microprocessors and Microcontrollers, Embedded Systems, Digital System Design, Mobile Computing, Operating Systems, Computer Networks, Computer and Network Security, Computer Graphics</dd></div>
-            <div><dt>Theory and mathematics</dt><dd>Algorithm Analysis and Design, Theory of Computation, Numerical Methods, Fourier Analysis and Linear Algebra</dd></div>
+            <div><dt>Theory and algorithms</dt><dd>Data Structures and Algorithms, Algorithm Analysis and Design, Theory of Computation</dd></div>
+            <div><dt>Mathematics</dt><dd>Discrete Mathematics, Differential and Integral Calculus, Coordinate Geometry and Differential Equations, Fourier Analysis and Linear Algebra, Numerical Methods, Complex Variable, Vector Analysis and Statistics</dd></div>
           </dl>
         </div>
 

@@ -520,15 +520,7 @@ html:not(.js) .typed-line { display: none; }
 .hero-cv {
   margin-top: 1.1rem;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .45rem;
-  text-align: center;
-}
-.hero-cv-note {
-  font-family: var(--sans);
-  font-size: .8125rem;
-  color: var(--ink-3);
+  justify-content: center;
 }
 
 .btn {
@@ -1032,6 +1024,32 @@ html:not(.js) .typed-line { display: none; }
 .kv { display: grid; gap: 1rem; }
 .kv dt { font-family: var(--sans); font-size: .8125rem; font-weight: 600; color: var(--ink); }
 .kv dd { margin: .2rem 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
+
+/* IELTS: the overall band on its own line, the four module bands under it, each label above its band */
+.sub-head--test { margin-top: 2.5rem; }
+.test-name { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.bands {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 1rem 1.75rem;
+  margin: 1.1rem 0 0;
+}
+.band--overall { grid-column: 1 / -1; }
+.band dt { font-family: var(--sans); font-size: .8125rem; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+.band dd {
+  margin: .15rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
+}
+.band--overall dd { font-size: 2.375rem; color: var(--accent); }
+/* Very narrow phones: a little less space between the four modules */
+@media (max-width: 22.4375rem) {
+  .bands { column-gap: 1rem; }
+}
 
 /* ---------- Contact ---------- */
 .contact-email {
